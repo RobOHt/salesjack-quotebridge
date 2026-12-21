@@ -72,7 +72,7 @@ export default function App() {
                 <span className="badge badge-green">External API v1.0.0</span>
               </div>
               <div className="brand-sub">
-                Hillcrest Lumber · Messy Takeoff → <span className="mono">/v1/quotes</span>, BullMQ Idempotency &amp; Radar RBAC Evals
+                Hillcrest Lumber · Takeoff, OpenAPI v1 &amp; Radar Evals
               </div>
             </div>
           </div>

@@ -174,7 +174,7 @@ export function RadarEvalTab() {
 
             <div className="card" style={{ marginTop: 0 }}>
               <div className="card-header">
-                <div className="card-title">Pre-Retrieval Policy &amp; Projection Trace</div>
+                <div className="card-title">Server Policy Audit Trace (Admin Telemetry — Not Sent to Rep)</div>
               </div>
               <div className="card-body">
                 <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12.5, color: 'var(--text-secondary)' }}>

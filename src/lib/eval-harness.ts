@@ -8,7 +8,7 @@
  * 4. Multi-Tenant & Rep RBAC Leak Prevention (6 cases)
  */
 
-import { compareFloatDrift, isValidDecimalString, mulDecimal4, parseDecimal4, formatDecimal4 } from './decimal';
+import { compareFloatDrift, formatCurrency, isValidDecimalString, mulDecimal4, parseDecimal4, formatDecimal4 } from './decimal';
 import { SAMPLE_TAKEOFF_SCENARIOS } from './catalog';
 import { extractTakeoffToQuote } from './extractor';
 import { DEMO_API_KEYS, SalesJackApiSandbox } from './openapi-sandbox';
@@ -123,6 +123,8 @@ export function runGoldenEvalSuite(): EvalRunReport {
     });
     const credit = res.lines.find((l) => l.quantity === '-12');
     const lvl = res.lines.find((l) => l.sku === 'LVL17514');
+    const lvlMoney = lvl?.totalSellPrice && parseDecimal4(lvl.totalSellPrice);
+    const creditMoney = credit?.totalSellPrice && parseDecimal4(credit.totalSellPrice);
     return {
       id: 'EXT-03',
       suite: 'Extraction & Resolution',
@@ -130,7 +132,7 @@ export function runGoldenEvalSuite(): EvalRunReport {
       naivePass: false,
       guardedPass: lvl?.quantity === '132.375' && lvl.totalSellPrice === '1866.49' && credit?.totalSellPrice === '-52.56',
       naiveDetail: 'Integer-only qty regex strips fractional .375 LF and drops negative return lines',
-      guardedDetail: `LVL 132.375 LF = $${lvl?.totalSellPrice}; credit -12 PC = $${credit?.totalSellPrice}`,
+      guardedDetail: `LVL 132.375 LF = ${lvlMoney && lvlMoney.ok ? formatCurrency(lvlMoney.scaled) : ''}; credit -12 PC = ${creditMoney && creditMoney.ok ? formatCurrency(creditMoney.scaled) : ''}`,
     };
   });
 

@@ -16,6 +16,7 @@ import {
   SalesJackApiSandbox,
   SandboxApiResponse,
 } from '../lib/openapi-sandbox';
+import { formatCurrency, parseDecimal4 } from '../lib/decimal';
 import {
   BULLMQ_SCENARIOS,
   ChaosScenarioId,
@@ -375,7 +376,13 @@ export function OpenApiSandboxTab({
                             {q.status}
                           </span>
                         </td>
-                        <td className="text-right mono">${q.totalSellPrice ?? '0.00'}</td>
+                        <td className="text-right mono" style={{ whiteSpace: 'nowrap' }}>
+                          {(() => {
+                            if (!q.totalSellPrice) return '$0.00';
+                            const p = parseDecimal4(q.totalSellPrice);
+                            return p.ok ? formatCurrency(p.scaled) : `$${q.totalSellPrice}`;
+                          })()}
+                        </td>
                         <td>
                           <div style={{ display: 'flex', gap: 4 }}>
                             <button

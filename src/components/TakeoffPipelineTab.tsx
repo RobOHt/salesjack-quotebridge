@@ -113,6 +113,12 @@ export function TakeoffPipelineTab({
   const totalSellParsed = parseDecimal4(extraction.totalSellPrice);
   const selectedLead = CRM_LEADS.find((l) => l.id === leadId) ?? CRM_LEADS[0];
 
+  const formatMoney = (val: string | null) => {
+    if (!val) return '—';
+    const p = parseDecimal4(val);
+    return p.ok ? formatCurrency(p.scaled) : `$${val}`;
+  };
+
   return (
     <div>
       {/* KPI strip */}
@@ -383,17 +389,17 @@ export function TakeoffPipelineTab({
                           </div>
                         )}
                       </td>
-                      <td className="text-right mono">
+                      <td className="text-right mono" style={{ whiteSpace: 'nowrap' }}>
                         {line.quantity} {line.unit}
                       </td>
-                      <td className="text-right mono">
-                        {line.unitSellPrice ? `$${line.unitSellPrice}` : '—'}
+                      <td className="text-right mono" style={{ whiteSpace: 'nowrap' }}>
+                        {formatMoney(line.unitSellPrice)}
                       </td>
-                      <td className="text-right mono" style={{ fontWeight: 600 }}>
-                        {line.totalSellPrice ? `$${line.totalSellPrice}` : 'Review'}
+                      <td className="text-right mono" style={{ fontWeight: 600, whiteSpace: 'nowrap' }}>
+                        {line.totalSellPrice ? formatMoney(line.totalSellPrice) : 'Review'}
                       </td>
                       <td>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
                           {line.resolutionSource === 'prior_lot_memory' && (
                             <span className="badge badge-blue">
                               <History size={11} /> Prior-lot memory
@@ -496,12 +502,12 @@ export function TakeoffPipelineTab({
                 <div className="chip-row">
                   {extraction.categorySubtotals.map((c) => (
                     <span key={c.category} className="badge badge-neutral mono">
-                      {c.category}: ${c.sellTotal} ({c.lineCount})
+                      {c.category}: {formatMoney(c.sellTotal)} ({c.lineCount})
                     </span>
                   ))}
                 </div>
                 <div style={{ fontWeight: 700, fontSize: 14 }} className="num">
-                  Reconciled sum: ${extraction.totalSellPrice}
+                  Reconciled sum: {formatMoney(extraction.totalSellPrice)}
                 </div>
               </div>
             )}
