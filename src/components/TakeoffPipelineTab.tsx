@@ -272,8 +272,10 @@ export function TakeoffPipelineTab({
                   checked={normalizeLowercase}
                   onChange={(e) => setNormalizeLowercase(e.target.checked)}
                 />
-                Canonicalize <span className="mono">sourceSystem</span> to lowercase before write (prevents{' '}
-                <span className="mono">&quot;PlanSwift&quot;</span> vs <span className="mono">&quot;planswift&quot;</span> duplicate split)
+                <span>
+                  Canonicalize <span className="mono">sourceSystem</span> to lowercase before write (prevents{' '}
+                  <span className="mono">&quot;PlanSwift&quot;</span> vs <span className="mono">&quot;planswift&quot;</span> duplicate split)
+                </span>
               </label>
 
               <div className="divider" />
